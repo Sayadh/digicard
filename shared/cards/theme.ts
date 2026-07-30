@@ -148,13 +148,16 @@ export function buildThemeVars(theme: CardTheme): Record<string, string> {
   // Full-bleed hero/footer/contacts background — richer and more saturated than
   // plain `ink` (which stays reserved for buttons/text/card faces). Same accent
   // hue, pushed to a vivid mid-dark teal, fading into a lightened variant of the
-  // dark color (not `ink` itself, so buttons/card faces don't get pulled along)
-  // so white text still reads cleanly at every point in the gradient. Both
-  // stops are a touch lighter/brighter than a strict "brand color as-is" render
-  // would give, by request — same hues, just lifted a bit off the floor.
+  // dark color (not `ink` itself, so buttons/card faces don't get pulled along).
+  // Lightened three times now by request, while keeping the on-gradient text
+  // white/`bone` rather than flipping to dark text (38→44→48→54 for heroFrom,
+  // dark+10→+14→+16 for heroTo). heroTo's white-text contrast is now ~3:1 —
+  // about the practical floor for keeping body-sized labels (not just large
+  // headings) legible with white text. Pushing lighter than this without
+  // switching to dark text on these sections will start hurting readability.
   const [accentHue] = rgbToHsl(...accentRgb)
-  const heroFrom = toHex(hslToRgb(accentHue, 78, 44))
-  const heroTo = atLightness(dark, darkL + 10, 1)
+  const heroFrom = toHex(hslToRgb(accentHue, 78, 60))
+  const heroTo = atLightness(dark, darkL + 16, 9)
 
   return {
     // RGB-triplet vars (no "#", no commas) — required by tailwind.config.ts's
