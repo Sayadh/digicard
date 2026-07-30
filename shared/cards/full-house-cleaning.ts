@@ -109,7 +109,7 @@ export const fullHouseCleaningCard: CardDefinition = {
       },
       gallery: {
         eyebrow: 'Տեսանելի արդյունք',
-        title: 'Մեր աշխատանքը',
+        title: 'Մեր աշխատանքները',
         photoLabel: 'Լուսանկար',
         videoLabel: 'Տեսանյութ',
         comingSoon: 'Տեսանյութը շուտով կհասանելի կլինի',
@@ -197,7 +197,7 @@ export const fullHouseCleaningCard: CardDefinition = {
       },
       gallery: {
         eyebrow: 'Visible Results',
-        title: 'Our Work',
+        title: 'Our Works',
         photoLabel: 'Photo',
         videoLabel: 'Video',
         comingSoon: 'Video will be available soon',

@@ -1,5 +1,5 @@
 <template>
-  <section id="gift-card" class="relative py-12 md:py-20 px-6 max-w-[clamp(20rem,85vw,56rem)] mx-auto">
+  <section id="gift-card" class="relative py-10 md:py-20 px-6 max-w-[clamp(20rem,85vw,56rem)] mx-auto">
     <!-- A client with real printed card artwork (business/gift/discount card
          photos registered as card.cardDesigns) gets this full-width layout:
          heading/copy/CTA centered on top, the flip-card grid spanning the

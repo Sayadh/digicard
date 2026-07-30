@@ -1,5 +1,5 @@
 <template>
-  <section class="relative py-12 md:py-20 px-6 max-w-[clamp(20rem,85vw,56rem)] mx-auto">
+  <section class="relative py-10 md:py-20 px-6 max-w-[clamp(20rem,85vw,56rem)] mx-auto">
     <div class="text-center mb-10 md:mb-14" v-reveal>
       <span class="text-2xs font-mono uppercase tracking-widest2 text-mint-dim block mb-3">
         {{ t.gallery.eyebrow }}

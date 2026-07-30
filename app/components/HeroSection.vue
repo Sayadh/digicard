@@ -10,8 +10,8 @@
       <path d="M-30 320 C 60 260, 180 420, 280 340 S 470 260, 540 380" stroke="#F7F8F5" stroke-width="1" />
     </svg>
 
-    <div class="relative z-10 max-w-[clamp(20rem,75vw,42rem)] mx-auto px-7 pt-[clamp(2.5rem,6vw,5rem)] pb-24 flex flex-col items-center text-center">
-      <div class="mb-10 md:mb-12" v-reveal>
+    <div class="relative z-10 max-w-[clamp(20rem,75vw,42rem)] mx-auto px-7 pt-[clamp(1rem,6vw,1rem)] pb-7 md:pb-20 flex flex-col items-center text-center">
+      <div class="mb-6 md:mb-12" v-reveal>
         <LanguageSwitch />
       </div>
 
@@ -30,7 +30,7 @@
         </h1>
       </div>
 
-      <p class="text-[clamp(0.875rem,0.6vw_+_0.75rem,1rem)] text-bone font-light leading-relaxed max-w-[clamp(19rem,45vw,28rem)] mb-14" v-reveal="160">
+      <p class="text-[clamp(0.875rem,0.6vw_+_0.75rem,1rem)] text-bone font-semibold leading-relaxed max-w-[clamp(19rem,45vw,28rem)] mb-10" v-reveal="160">
         {{ t.hero.tagline }}
       </p>
 
