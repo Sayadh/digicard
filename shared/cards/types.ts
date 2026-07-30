@@ -86,6 +86,18 @@ export interface LocaleContent {
     whatsapp: string
     gift: string
   }
+  /**
+   * Optional — text for the flip-card grid embedded in GiftCardSection (see
+   * CardDefinition.cardDesigns below). Only needed when this card actually
+   * has printed card artwork to show; a cleaning-service card with no
+   * `cardDesigns` just never reads this.
+   */
+  cardShowcase?: {
+    /** Appended to each card's aria-label, e.g. "Business card — tap to flip". */
+    flipHint: string
+    /** Localized alt text per design, matched to CardDesignPair.id. */
+    items: { id: string; alt: string }[]
+  }
   dialog: {
     giftTitle: string
     giftEyebrow: string
@@ -124,6 +136,15 @@ export interface CardGalleryVideo {
 export interface CardGallery {
   photos: CardGalleryPhoto[]
   videos: CardGalleryVideo[]
+}
+
+export interface CardDesignPair {
+  /** Stable id, matched against LocaleContent.cardShowcase.items to find this design's alt text. */
+  id: string
+  /** Public path to the card's front-face artwork. */
+  front: string
+  /** Public path to the card's back-face artwork. */
+  back: string
 }
 
 export interface CardMeta {
@@ -361,6 +382,13 @@ export interface CardDefinition {
   brand: CardBrand
   contact: CardContact
   gallery: CardGallery
+  /**
+   * Optional — real printed card designs (front/back image pairs) shown as
+   * a flip-card grid inside GiftCardSection (CardDesignsGrid). Omit entirely
+   * to keep GiftCardSection's original single-card layout; a client with no
+   * physical card artwork just never sets this.
+   */
+  cardDesigns?: CardDesignPair[]
   /**
    * 'cleaning-service' template only. Two brand hex colors that the entire
    * page's palette (backgrounds, text, hairlines, shadows, accent states) is
