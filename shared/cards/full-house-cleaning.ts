@@ -99,7 +99,7 @@ export const fullHouseCleaningCard: CardDefinition = {
         phoneLabel: 'Հեռախոս',
         emailLabel: 'Էլ. փոստ',
         hoursLabel: 'Աշխատանքային ժամեր',
-        hoursValue: 'Երկ–Կիր, 09:00–18:00'
+        hoursValue: 'Երկ–Կիր, 09:00–21:00'
       },
       about: {
         eyebrow: 'Մեր պատմությունը',
