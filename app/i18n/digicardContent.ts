@@ -219,13 +219,13 @@ export const digicardContent: Record<Locale, DigicardLocaleContent> = {
       setupUnit: '֏',
       setupLabel: 'Միանվագ կարգավորման վճար',
       setupFeatures: [
-        'Անհատական թվային այցեքարտ', 'Պրեմիում դիզայն', 'QR կոդ', 'NFC աջակցություն', 'Անսահմանափակ թարմացումներ', 'Կոնտակտի բոլոր եղանակները', 'Սոց․ ցանցերի հղումներ', 'Google Maps', 'Լուսանկարների պատկերասրահ', 'Պորտֆոլիո', 'Արագ հոսթինգ', 'Անվտանգ cloud պահեստ'
+        'Անհատական թվային այցեքարտ', 'Պրեմիում դիզայն', 'QR կոդ', 'NFC աջակցություն', 'Կոնտակտի բոլոր եղանակները', 'Սոց․ ցանցերի հղումներ', 'Google Maps', 'Լուսանկարների պատկերասրահ', 'Պորտֆոլիո', 'Արագ հոսթինգ'
       ],
-      monthlyPrice: '1,500',
+      monthlyPrice: '2,000',
       monthlyUnit: '֏ / ամիս',
       monthlyIntro: 'Ամսական ծառայության վճարը ներառում է.',
       monthlyFeatures: [
-        'Հոսթինգ', 'Անվտանգության թարմացումներ', 'Cloud ենթակառուցվածք', 'Տեխնիկական սպասարկում', 'Շարունակական բարելավումներ', 'Հուսալի աշխատունակություն', 'Հաճախորդների աջակցություն'
+        'Հոսթինգ', 'Անսահմանափակ թարմացումներ', 'Անվտանգության թարմացումներ', 'Cloud ենթակառուցվածք', 'Տեխնիկական սպասարկում', 'Շարունակական բարելավումներ', 'Հուսալի աշխատունակություն', 'Հաճախորդների աջակցություն'
       ],
       cta: 'Ստեղծել իմ DigiCard-ը',
       note: 'Ամսական վճարը երաշխավորում է, որ քո քարտը միշտ առցանց է, անվտանգ, արագ և շարունակաբար սպասարկվող։'
@@ -370,13 +370,13 @@ export const digicardContent: Record<Locale, DigicardLocaleContent> = {
       setupUnit: 'AMD',
       setupLabel: 'One-time setup fee',
       setupFeatures: [
-        'Personal digital business card', 'Premium design', 'QR Code', 'NFC support', 'Unlimited profile updates', 'All contact methods', 'Social media links', 'Google Maps', 'Photo gallery', 'Portfolio', 'Fast hosting', 'Secure cloud storage'
+        'Personal digital business card', 'Premium design', 'QR Code', 'NFC support', 'All contact methods', 'Social media links', 'Google Maps', 'Photo gallery', 'Portfolio', 'Fast hosting'
       ],
-      monthlyPrice: '1,500',
+      monthlyPrice: '2,000',
       monthlyUnit: 'AMD / month',
       monthlyIntro: 'The monthly service fee includes:',
       monthlyFeatures: [
-        'Hosting', 'Security updates', 'Cloud infrastructure', 'Technical maintenance', 'Continuous platform improvements', 'Reliable uptime', 'Customer support'
+        'Hosting', 'Unlimited profile updates', 'Security updates', 'Cloud infrastructure', 'Technical maintenance', 'Continuous platform improvements', 'Reliable uptime', 'Customer support'
       ],
       cta: 'Create My DigiCard',
       note: 'The monthly service ensures your card stays online, secure, fast, and continuously maintained.'
@@ -521,13 +521,13 @@ export const digicardContent: Record<Locale, DigicardLocaleContent> = {
       setupUnit: '֏',
       setupLabel: 'Разовая плата за настройку',
       setupFeatures: [
-        'Персональная цифровая визитка', 'Премиальный дизайн', 'QR-код', 'Поддержка NFC', 'Неограниченные обновления профиля', 'Все способы связи', 'Ссылки на соцсети', 'Google Maps', 'Фотогалерея', 'Портфолио', 'Быстрый хостинг', 'Надёжное облачное хранилище'
+        'Персональная цифровая визитка', 'Премиальный дизайн', 'QR-код', 'Поддержка NFC', 'Все способы связи', 'Ссылки на соцсети', 'Google Maps', 'Фотогалерея', 'Портфолио', 'Быстрый хостинг'
       ],
-      monthlyPrice: '1 000',
+      monthlyPrice: '2 000',
       monthlyUnit: '֏ / месяц',
       monthlyIntro: 'Ежемесячная плата за обслуживание включает:',
       monthlyFeatures: [
-        'Хостинг', 'Обновления безопасности', 'Облачную инфраструктуру', 'Техническое обслуживание', 'Постоянные улучшения платформы', 'Надёжную бесперебойную работу', 'Поддержку клиентов'
+        'Хостинг', 'Неограниченные обновления профиля', 'Обновления безопасности', 'Облачную инфраструктуру', 'Техническое обслуживание', 'Постоянные улучшения платформы', 'Надёжную бесперебойную работу', 'Поддержку клиентов'
       ],
       cta: 'Создать мою DigiCard',
       note: 'Ежемесячная плата гарантирует, что ваша визитка всегда онлайн, в безопасности, быстро работает и постоянно обслуживается.'
