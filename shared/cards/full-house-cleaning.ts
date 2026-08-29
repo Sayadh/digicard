@@ -53,11 +53,9 @@ export const fullHouseCleaningCard: CardDefinition = {
     ]
   },
 
-  cardDesigns: [
-    { id: 'business', front: '/cards/full-house-cleaning/business-card-1.png', back: '/cards/full-house-cleaning/business-card-2.png' },
-    { id: 'gift', front: '/cards/full-house-cleaning/gift-card-1.png', back: '/cards/full-house-cleaning/gift-card-2.png' },
-    { id: 'discount', front: '/cards/full-house-cleaning/zech-card-1.png', back: '/cards/full-house-cleaning/zech-card-2.png' }
-  ],
+  // card-1 = business card, card-2 = gift card, card-3 = discount card.
+  // Files: public/cards/full-house-cleaning/card-{1,2,3}[-back].png
+  cardDesignCount: 3,
 
   content: {
     hy: {
@@ -121,9 +119,9 @@ export const fullHouseCleaningCard: CardDefinition = {
       cardShowcase: {
         flipHint: 'Սեղմեք՝ հակառակ կողմը տեսնելու համար',
         items: [
-          { id: 'business', alt: 'Full House Cleaning-ի այցեքարտ' },
-          { id: 'gift', alt: 'Full House Cleaning-ի նվեր-քարտ' },
-          { id: 'discount', alt: 'Full House Cleaning-ի -10% զեղչի քարտ' }
+          'Full House Cleaning-ի այցեքարտ',
+          'Full House Cleaning-ի նվեր-քարտ',
+          'Full House Cleaning-ի -10% զեղչի քարտ'
         ]
       },
       footer: {
@@ -209,9 +207,9 @@ export const fullHouseCleaningCard: CardDefinition = {
       cardShowcase: {
         flipHint: 'Tap to see the back',
         items: [
-          { id: 'business', alt: 'Full House Cleaning business card' },
-          { id: 'gift', alt: 'Full House Cleaning gift card' },
-          { id: 'discount', alt: 'Full House Cleaning -10% discount card' }
+          'Full House Cleaning business card',
+          'Full House Cleaning gift card',
+          'Full House Cleaning -10% discount card'
         ]
       },
       footer: {
@@ -297,9 +295,9 @@ export const fullHouseCleaningCard: CardDefinition = {
       cardShowcase: {
         flipHint: 'Нажмите, чтобы увидеть обратную сторону',
         items: [
-          { id: 'business', alt: 'Визитная карта Full House Cleaning' },
-          { id: 'gift', alt: 'Подарочная карта Full House Cleaning' },
-          { id: 'discount', alt: 'Скидочная карта Full House Cleaning -10%' }
+          'Визитная карта Full House Cleaning',
+          'Подарочная карта Full House Cleaning',
+          'Скидочная карта Full House Cleaning -10%'
         ]
       },
       footer: {

@@ -62,6 +62,7 @@
 // GiftCardSection — purely presentational, no heading of its own, no server
 // calls, nothing here can affect any other section.
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { cardDesignPaths } from '#shared/cards'
 
 interface ShowcaseCard {
   id: string
@@ -97,22 +98,26 @@ const card = useCurrentCard()
 // a silent blank grid would be a much worse failure mode than a clear
 // dev-time error.
 const showcase = computed(() => {
-  if (!card.value?.cardDesigns?.length) return null
+  if (!card.value?.cardDesignCount) return null
   const content = t.value.cardShowcase
   if (!content) {
-    throw new Error(`CardDesignsGrid: card "${card.value.slug}" has cardDesigns but no content.cardShowcase text for locale "${locale.value}".`)
+    throw new Error(`CardDesignsGrid: card "${card.value.slug}" has cardDesignCount but no content.cardShowcase text for locale "${locale.value}".`)
   }
   return content
 })
 
 const cards = computed<ShowcaseCard[]>(() => {
-  const designs = card.value?.cardDesigns ?? []
+  const c = card.value
+  if (!c?.cardDesignCount) return []
+  // Paths come from the shared naming convention, not per-card config —
+  // see cardDesignPaths() in shared/cards/types.ts.
+  const designs = cardDesignPaths(c.slug, c.cardDesignCount, c.cardDesignExt)
   const items = showcase.value?.items ?? []
   return designs.map((design, i) => ({
     id: design.id,
     front: design.front,
     back: design.back,
-    alt: items.find((it) => it.id === design.id)?.alt ?? design.id,
+    alt: items[i] ?? c.brand.orgName,
     delay: i * STAGGER
   }))
 })

@@ -99,8 +99,11 @@ export interface LocaleContent {
   cardShowcase?: {
     /** Appended to each card's aria-label, e.g. "Business card — tap to flip". */
     flipHint: string
-    /** Localized alt text per design, matched to CardDesignPair.id. */
-    items: { id: string; alt: string }[]
+    /**
+     * Alt text per design, in file order: items[0] describes card-1, items[1]
+     * card-2, and so on. Keep its length in sync with `cardDesignCount`.
+     */
+    items: string[]
   }
   dialog: {
     giftTitle: string
@@ -142,13 +145,38 @@ export interface CardGallery {
   videos: CardGalleryVideo[]
 }
 
+/**
+ * Resolved front/back image pair for one printed card design. Not authored by
+ * hand — built from the naming convention in `cardDesignPaths()` below.
+ */
 export interface CardDesignPair {
-  /** Stable id, matched against LocaleContent.cardShowcase.items to find this design's alt text. */
   id: string
-  /** Public path to the card's front-face artwork. */
   front: string
-  /** Public path to the card's back-face artwork. */
   back: string
+}
+
+/**
+ * Printed card artwork follows a fixed convention per card, so adding a design
+ * is "drop two files in, bump the count" rather than writing out four paths:
+ *
+ *   public/cards/<slug>/card-1.png       ← front
+ *   public/cards/<slug>/card-1-back.png  ← back
+ *   public/cards/<slug>/card-2.png
+ *   public/cards/<slug>/card-2-back.png
+ *   ...
+ *
+ * The alt text for each design comes from `content.<locale>.cardShowcase.items`
+ * in the same order (item 0 describes card-1), so it stays translatable.
+ */
+export function cardDesignPaths(slug: string, count: number, ext = 'png'): CardDesignPair[] {
+  return Array.from({ length: count }, (_, i) => {
+    const n = i + 1
+    return {
+      id: `card-${n}`,
+      front: `/cards/${slug}/card-${n}.${ext}`,
+      back: `/cards/${slug}/card-${n}-back.${ext}`
+    }
+  })
 }
 
 export interface CardMeta {
@@ -414,12 +442,14 @@ export interface CardDefinition {
   contact: CardContact
   gallery: CardGallery
   /**
-   * Optional — real printed card designs (front/back image pairs) shown as
-   * a flip-card grid inside GiftCardSection (CardDesignsGrid). Omit entirely
-   * to keep GiftCardSection's original single-card layout; a client with no
-   * physical card artwork just never sets this.
+   * How many printed card designs this client has, shown as a flip-card grid
+   * inside GiftCardSection. Files must follow the convention documented on
+   * `cardDesignPaths()` — /cards/<slug>/card-N.png + card-N-back.png.
+   * Omit (or 0) to keep GiftCardSection's original single-card layout.
    */
-  cardDesigns?: CardDesignPair[]
+  cardDesignCount?: number
+  /** Extension of those files, when they aren't .png. */
+  cardDesignExt?: string
   /**
    * 'cleaning-service' template only. Two brand hex colors that the entire
    * page's palette (backgrounds, text, hairlines, shadows, accent states) is

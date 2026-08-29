@@ -170,7 +170,7 @@ const { t } = useLocale()
 const contactDialog = useContactDialog()
 
 const card = useCurrentCard()
-const hasCardDesigns = computed(() => Boolean(card.value?.cardDesigns?.length))
+const hasCardDesigns = computed(() => Boolean(card.value?.cardDesignCount))
 
 const cardImagePath = computed(() => `/cards/${card.value?.slug}/card.png`)
 const { available: cardImageAvailable, check: checkCardImage } = useImageAvailability(cardImagePath)
