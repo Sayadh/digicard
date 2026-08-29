@@ -26,9 +26,12 @@ export default defineEventHandler((event) => {
     `N:;${card.brand.orgName};;;`,
     `FN:${card.brand.orgName}`,
     `ORG:${card.brand.orgName}`,
-    `TEL;TYPE=WORK,VOICE:${card.contact.phoneIntl}`,
-    `EMAIL;TYPE=WORK:${card.contact.email}`
+    `TEL;TYPE=WORK,VOICE:${card.contact.phoneIntl}`
   ]
+
+  if (card.contact.email) {
+    lines.push(`EMAIL;TYPE=WORK:${card.contact.email}`)
+  }
 
   if (card.contact.address) {
     lines.push(`ADR;TYPE=WORK:;;${card.contact.address};;;;`)

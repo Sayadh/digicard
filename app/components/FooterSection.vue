@@ -22,6 +22,7 @@
           <PhoneIcon class="w-4 h-4" />
         </a>
         <a
+          v-if="card!.contact.email"
           :href="`mailto:${card!.contact.email}`"
           :aria-label="t.contact.emailLabel"
           class="w-10 h-10 rounded-full border border-hairline-dark flex items-center justify-center text-bone/70 hover:text-mint-light hover:border-mint-light/40 hover:-translate-y-0.5 transition-all duration-300"

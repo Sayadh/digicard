@@ -31,6 +31,14 @@ export default defineNuxtPlugin((nuxtApp) => {
     },
     mounted(el: HTMLElement, binding: DirectiveBinding<number | undefined>) {
       if (import.meta.server) return
+
+      // Scroll-reveal is meaningless on a fixed overlay (it's always on screen)
+      // and actively harmful: .reveal's transform overwrites any transform the
+      // element uses to position itself, and the observer's negative bottom
+      // rootMargin can miss a bottom-docked element entirely, leaving it stuck
+      // at opacity 0. Skip rather than silently break the layout.
+      if (getComputedStyle(el).position === 'fixed') return
+
       el.classList.add('reveal')
       if (typeof binding.value === 'number') {
         el.style.transitionDelay = `${binding.value}ms`

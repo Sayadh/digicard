@@ -16,7 +16,10 @@ export const fullHouseCleaningCard: CardDefinition = {
   // from just these two brand colors — see shared/cards/theme.ts.
   theme: {
     dark: '#4A5254',
-    accent: '#66DBE3'
+    accent: '#66DBE3',
+    // Explicit rather than derived: this accent is light enough that dark text
+    // wins on raw contrast, but white was the deliberate choice for this brand.
+    onAccent: 'light'
   },
 
   brand: {

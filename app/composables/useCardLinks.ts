@@ -7,7 +7,9 @@ import type { CardContact } from '#shared/cards'
  */
 export function useCardLinks() {
   function waLink(contact: CardContact, message?: string): string {
-    const number = contact.phoneIntl.replace(/[^\d]/g, '')
+    // Falls back to the main line — only cards whose WhatsApp sits on a
+    // separate number need to set whatsappPhoneIntl.
+    const number = (contact.whatsappPhoneIntl ?? contact.phoneIntl).replace(/[^\d]/g, '')
     const text = message ? `?text=${encodeURIComponent(message)}` : ''
     return `https://wa.me/${number}${text}`
   }

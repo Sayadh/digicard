@@ -1,7 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  // Off by default: the floating devtools badge sits bottom-center, exactly on
+  // top of StickyActionBar's gift button, which makes the mobile dock
+  // impossible to review or click during local development. Flip to true
+  // temporarily when the devtools panel is actually needed.
+  devtools: { enabled: false },
 
   modules: [
     '@nuxtjs/tailwindcss',
@@ -58,7 +62,9 @@ export default defineNuxtConfig({
         { name: 'twitter:image', content: 'https://digicard.am/og-image.png' }
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        // `key` lets a card page override this with its own favicon (see
+        // pages/[slug].vue) instead of both icons ending up in <head>.
+        { key: 'favicon', rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'canonical', href: 'https://digicard.am' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },

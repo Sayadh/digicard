@@ -23,6 +23,25 @@ export interface CardTheme {
   dark: string
   /** Bright accent — highlights, active states, the brand's "pop" color. */
   accent: string
+  /**
+   * Optional explicit override for the full-bleed Hero/About/Contacts/Footer
+   * gradient stops. Leave unset to derive them from `accent`+`dark` (the
+   * default, and what most cards want). Set them only when the derived pair
+   * fights the brand — e.g. a warm gold accent derives a bright amber first
+   * stop, which is right for a button but wrong for a large, calm section
+   * background that wants to stay in muted wood tones.
+   */
+  heroFrom?: string
+  heroTo?: string
+  /**
+   * Label color for text/icons on a filled accent surface (Hero CTA, booking
+   * button, active language chip). Defaults to whichever of bone/ink measures
+   * higher contrast against `accent`. Set it explicitly to override that when
+   * the brand wants a particular look — contrast is the tiebreaker, not the
+   * only consideration, and on a light-but-vivid accent both options are
+   * legible enough that it becomes an aesthetic call.
+   */
+  onAccent?: 'light' | 'dark'
 }
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -100,6 +119,21 @@ function toRgbTriplet(rgb: [number, number, number]): string {
   return `${Math.round(rgb[0])} ${Math.round(rgb[1])} ${Math.round(rgb[2])}`
 }
 
+/** WCAG relative luminance, used to pick readable text on a filled surface. */
+function relativeLuminance([r, g, b]: [number, number, number]): number {
+  const channel = (v: number) => {
+    const c = v / 255
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
+  }
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+}
+
+function contrastRatio(a: [number, number, number], b: [number, number, number]): number {
+  const la = relativeLuminance(a) + 0.05
+  const lb = relativeLuminance(b) + 0.05
+  return la > lb ? la / lb : lb / la
+}
+
 /** Same hue as `hex`, retargeted to an absolute lightness and a saturation scaled by `satScale`. */
 function atLightness(hex: string, lightness: number, satScale = 1): string {
   const [h, s] = rgbToHsl(...hexToRgb(hex))
@@ -155,9 +189,25 @@ export function buildThemeVars(theme: CardTheme): Record<string, string> {
   // about the practical floor for keeping body-sized labels (not just large
   // headings) legible with white text. Pushing lighter than this without
   // switching to dark text on these sections will start hurting readability.
+  // A card may also set theme.heroFrom/heroTo explicitly to bypass this
+  // derivation entirely — see CardTheme. The derived pair is tuned around a
+  // cool, high-saturation accent; a warm one (gold/amber) derives a bright
+  // stop that works as a button but overwhelms a large section background.
   const [accentHue] = rgbToHsl(...accentRgb)
-  const heroFrom = toHex(hslToRgb(accentHue, 78, 60))
-  const heroTo = atLightness(dark, darkL + 16, 9)
+  const heroFrom = theme.heroFrom ?? toHex(hslToRgb(accentHue, 78, 60))
+  const heroTo = theme.heroTo ?? atLightness(dark, darkL + 16, 9)
+
+  // Label color for anything sitting *on* a filled accent surface (the Hero
+  // CTA, the booking button, the active language chip). Hardcoding one of
+  // bone/ink here would break for half the palettes: a mid-tone teal accent
+  // needs white text, a pale stone accent needs dark text. Picking by measured
+  // contrast means each card gets a readable button automatically, with no
+  // per-card class overrides.
+  const onAccent = theme.onAccent
+    ? (theme.onAccent === 'light' ? bone : ink)
+    : contrastRatio(hexToRgb(bone), accentRgb) >= contrastRatio(hexToRgb(ink), accentRgb)
+      ? bone
+      : ink
 
   return {
     // RGB-triplet vars (no "#", no commas) — required by tailwind.config.ts's
@@ -169,6 +219,7 @@ export function buildThemeVars(theme: CardTheme): Record<string, string> {
     '--card-bone-rgb': toRgbTriplet(hexToRgb(bone)),
     '--card-paper-rgb': toRgbTriplet(hexToRgb(paper)),
     '--card-mint-light-rgb': toRgbTriplet(accentRgb),
+    '--card-on-accent-rgb': toRgbTriplet(hexToRgb(onAccent)),
     '--card-mint-dim-rgb': toRgbTriplet(hexToRgb(mintDim)),
     '--card-hero-from-rgb': toRgbTriplet(hexToRgb(heroFrom)),
     '--card-hero-to-rgb': toRgbTriplet(hexToRgb(heroTo)),

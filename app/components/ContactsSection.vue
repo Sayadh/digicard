@@ -73,6 +73,20 @@
           </div>
         </div>
 
+        <!-- Online booking, when the business runs one — the single highest-intent
+             action on the card, so it gets a filled button rather than a row. -->
+        <div v-if="bookingUrl" class="relative flex justify-center pt-6 pb-1">
+          <a
+            :href="bookingUrl"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2.5 bg-mint-light text-on-accent py-3.5 px-8 rounded-full font-semibold text-xs uppercase tracking-widest hover:brightness-105 hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.97]"
+          >
+            <CalendarCheckIcon class="w-4 h-4" />
+            {{ t.contact.booking }}
+          </a>
+        </div>
+
         <div v-if="socials.length" class="relative flex justify-center gap-5 py-7 border-t border-hairline-dark">
           <a
             v-for="social in socials"
@@ -95,35 +109,64 @@
 import { computed } from 'vue'
 import {
   PhoneIcon,
+  PhoneCallIcon,
   MessageCircleIcon,
   ChevronRightIcon,
   MailIcon,
+  MapPinIcon,
+  SendIcon,
   ClockIcon,
+  CalendarCheckIcon,
   InstagramIcon
 } from 'lucide-vue-next'
 
 const { t } = useLocale()
 const card = useCurrentCard()
+const { waLink, telLink, mapsLink } = useCardLinks()
+
+// Only render the booking CTA when the card has both the URL and a label for it.
+const bookingUrl = computed(() => (t.value.contact.booking ? card.value!.contact.bookingUrl : undefined))
 
 const quickActions = computed(() => {
   const c = card.value!.contact
-  const actions = [{ label: t.value.contact.call, href: `tel:${c.phoneIntl}`, icon: PhoneIcon, external: false }]
+  const actions = [{ label: t.value.contact.call, href: telLink(c), icon: PhoneIcon, external: false }]
   if (c.whatsapp) {
-    actions.push({ label: t.value.contact.whatsapp, href: `https://wa.me/${c.phoneIntl.replace('+', '')}`, icon: MessageCircleIcon, external: true })
+    actions.push({ label: t.value.contact.whatsapp, href: waLink(c), icon: MessageCircleIcon, external: true })
   }
   return actions
 })
 
-const details = computed(() => {
+interface DetailRow {
+  label: string
+  value: string
+  href: string
+  icon: unknown
+  external?: boolean
+}
+
+const details = computed<DetailRow[]>(() => {
   const c = card.value!.contact
-  return [
-    { label: t.value.contact.phoneLabel, value: c.phoneDisplay, href: `tel:${c.phoneIntl}`, icon: PhoneIcon },
-    { label: t.value.contact.emailLabel, value: c.email, href: `mailto:${c.email}`, icon: MailIcon }
+  const rows: DetailRow[] = [
+    { label: t.value.contact.phoneLabel, value: c.phoneDisplay, href: telLink(c), icon: PhoneIcon }
   ]
+  if (c.email) {
+    rows.push({ label: t.value.contact.emailLabel, value: c.email, href: `mailto:${c.email}`, icon: MailIcon })
+  }
+  const maps = mapsLink(c)
+  if (c.address && maps) {
+    rows.push({ label: t.value.contact.addressLabel ?? '', value: c.address, href: maps, icon: MapPinIcon, external: true })
+  }
+  return rows
 })
 
+// Messaging apps beyond WhatsApp (already a quick-action above) plus social —
+// each only appears when that card actually has the link.
 const socials = computed(() => {
   const c = card.value!.contact
-  return c.instagramUrl ? [{ label: 'Instagram', href: c.instagramUrl, icon: InstagramIcon }] : []
+  const list: Array<{ label: string; href: string; icon: unknown }> = []
+  if (c.telegramUrl) list.push({ label: 'Telegram', href: c.telegramUrl, icon: SendIcon })
+  if (c.viberUrl) list.push({ label: 'Viber', href: c.viberUrl, icon: PhoneCallIcon })
+  if (c.instagramUrl) list.push({ label: 'Instagram', href: c.instagramUrl, icon: InstagramIcon })
+  return list
 })
 </script>

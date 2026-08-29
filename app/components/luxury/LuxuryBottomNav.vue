@@ -1,10 +1,13 @@
 <template>
+  <!-- Same reasoning as StickyActionBar: v-reveal on a fixed, transform-centered
+       overlay both cancels its -translate-x-1/2 and can never fire on taller
+       viewports (the observer's -8% bottom rootMargin clears the dock), leaving
+       it stuck invisible. Entrance animation goes on the inner pill instead. -->
   <div
     class="fixed left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[380px] z-50 md:hidden"
     style="bottom: calc(1.25rem + env(safe-area-inset-bottom));"
-    v-reveal="300"
   >
-    <div class="flex items-center gap-1.5 p-1.5 bg-lux-black/92 backdrop-blur-xl rounded-full border border-lux-line-dark shadow-lux-card-lg">
+    <div class="flex items-center gap-1.5 p-1.5 bg-lux-black/92 backdrop-blur-xl rounded-full border border-lux-line-dark shadow-lux-card-lg animate-rise [animation-delay:300ms] [animation-fill-mode:both]">
       <a
         :href="bookHref"
         target="_blank"

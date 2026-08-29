@@ -34,6 +34,11 @@ export default <Partial<Config>>{
         // used with a `/NN` modifier, so it stays a plain var — no RGB triplet needed.
         mint: 'var(--card-mint, #5AB6C3B0)',
         'mint-light': 'rgb(var(--card-mint-light-rgb, 93 217 232) / <alpha-value>)',
+        // Readable label color for text/icons sitting on a filled `mint-light`
+        // surface. Derived per card by contrast in shared/cards/theme.ts, so a
+        // pale accent gets dark text and a mid-tone one gets white — never
+        // hardcode bone/ink on an accent-filled button.
+        'on-accent': 'rgb(var(--card-on-accent-rgb, 24 51 50) / <alpha-value>)',
         'mint-dim': 'rgb(var(--card-mint-dim-rgb, 3 102 114) / <alpha-value>)',
         moss: 'rgb(var(--card-moss-rgb, 75 99 87) / <alpha-value>)',
         'moss-deep': 'rgb(var(--card-moss-deep-rgb, 50 72 64) / <alpha-value>)',

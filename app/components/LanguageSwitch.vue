@@ -39,7 +39,7 @@ const activeClass = computed(() => {
   switch (card.value?.template) {
     case 'luxury-beauty': return 'bg-lux-gold text-lux-black font-medium'
     case 'portfolio': return 'bg-port-gold text-port-bg font-medium'
-    default: return 'bg-mint-light text-bone font-medium'
+    default: return 'bg-mint-light text-on-accent font-medium'
   }
 })
 const inactiveClass = 'text-bone/50 hover:text-bone/80'

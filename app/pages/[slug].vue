@@ -124,19 +124,31 @@ useHead({
     { name: 'twitter:description', content: ogDescription },
     { name: 'twitter:image', content: ogImageUrl }
   ],
-  link: [{ rel: 'canonical', href: canonicalUrl }],
+  // A per-card favicon needs `key` to actually replace the site-wide icon from
+  // nuxt.config rather than being appended alongside it (browsers would then
+  // pick either one). Apple-touch-icon covers "Add to Home Screen", which is a
+  // common way these cards get saved.
+  link: [
+    { rel: 'canonical', href: canonicalUrl },
+    ...(card.brand.faviconPath
+      ? [
+          { key: 'favicon', rel: 'icon', type: 'image/png', href: card.brand.faviconPath },
+          { key: 'apple-touch-icon', rel: 'apple-touch-icon', href: card.brand.faviconPath }
+        ]
+      : [])
+  ],
   script: [
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': card.template === 'luxury-beauty' ? 'HairSalon' : card.template === 'portfolio' ? 'Person' : 'HomeAndConstructionBusiness',
+        '@type': card.meta.schemaType ?? (card.template === 'luxury-beauty' ? 'HairSalon' : card.template === 'portfolio' ? 'Person' : 'HomeAndConstructionBusiness'),
         name: card.brand.orgName,
         description: card.meta.description,
         image: ogImageUrl,
         telephone: card.contact.phoneIntl,
-        email: card.contact.email,
         url: canonicalUrl,
+        ...(card.contact.email ? { email: card.contact.email } : {}),
         ...(card.contact.address
           ? { address: { '@type': 'PostalAddress', streetAddress: card.contact.address } }
           : {}),

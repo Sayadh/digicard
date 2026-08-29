@@ -62,6 +62,10 @@ export interface LocaleContent {
     emailLabel: string
     hoursLabel: string
     hoursValue: string
+    /** Only needed when the card sets `contact.address`. */
+    addressLabel?: string
+    /** Only needed when the card sets `contact.bookingUrl`. */
+    booking?: string
   }
   about: {
     eyebrow: string
@@ -164,6 +168,13 @@ export interface CardMeta {
    * with zero extra asset work when it's first created.
    */
   ogImage?: string
+  /**
+   * schema.org @type for this business, e.g. 'HairSalon', 'Restaurant'.
+   * Omit to fall back to a sensible default for the card's template — but the
+   * template only implies a *layout*, not an industry (a barbershop can use
+   * the cleaning-service layout), so set this whenever the default is wrong.
+   */
+  schemaType?: string
 }
 
 export interface CardBrand {
@@ -171,6 +182,14 @@ export interface CardBrand {
   orgName: string
   /** Public path to the logo asset (served from /public), e.g. '/cards/acme/logo.jpg'. */
   logoPath: string
+  /**
+   * Optional public path to a per-card favicon, e.g. '/cards/acme/favicon.png'
+   * (a square ~180px PNG cropped from the logo). Set it and this card's browser
+   * tab shows the client's own mark instead of the shared DigiCard one — which
+   * matters because a card is usually opened as a standalone page, not as part
+   * of the DigiCard site. Omit to inherit the site-wide /favicon.ico.
+   */
+  faviconPath?: string
   /** Primary brand accent — drives the QR code's foreground color. */
   accentColor: string
   /** Secondary accent — used for the QR gradient preset. */
@@ -188,11 +207,23 @@ export interface CardContact {
   phoneIntl: string
   /** Human-friendly display format shown in the UI. */
   phoneDisplay: string
-  email: string
-  /** Whether to show the WhatsApp quick-action (assumes phoneIntl is WhatsApp-reachable). */
+  /**
+   * Optional — plenty of walk-in businesses (barbershops, salons) have no
+   * public email and route everything through phone/WhatsApp. Omit it and the
+   * email row, footer icon, vCard EMAIL line and JSON-LD field all drop out.
+   */
+  email?: string
+  /** Whether to show the WhatsApp quick-action. */
   whatsapp: boolean
+  /**
+   * Optional — only when WhatsApp lives on a *different* number than
+   * `phoneIntl` (common when a business keeps a landline/booking line separate
+   * from the messaging one). Defaults to `phoneIntl` when omitted.
+   */
+  whatsappPhoneIntl?: string
   instagramUrl?: string
   telegramUrl?: string
+  viberUrl?: string
   tiktokUrl?: string
   facebookUrl?: string
   linkedinUrl?: string
