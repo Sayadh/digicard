@@ -1,5 +1,8 @@
 <template>
-  <section class="relative py-10 md:py-20 px-6 max-w-[clamp(20rem,85vw,56rem)] mx-auto">
+  <!-- Hidden entirely until the client has supplied photos or videos —
+       otherwise a card with an empty gallery renders a heading over blank
+       space, which reads as broken rather than "coming soon". -->
+  <section v-if="hasMedia" class="relative py-10 md:py-20 px-6 max-w-[clamp(20rem,85vw,56rem)] mx-auto">
     <div class="text-center mb-10 md:mb-14" v-reveal>
       <span class="text-2xs font-mono uppercase tracking-widest2 text-mint-dim block mb-3">
         {{ t.gallery.eyebrow }}
@@ -135,6 +138,10 @@ const photos = computed(() =>
     label: `${t.value.gallery.photoLabel} ${i + 1}`,
     wide: Boolean(photo.wide)
   }))
+)
+
+const hasMedia = computed(
+  () => Boolean(card.value?.gallery.photos.length) || Boolean(card.value?.gallery.videos.length)
 )
 
 const videos = computed(() =>

@@ -437,6 +437,12 @@ export interface CardDefinition {
   slug: string
   /** Defaults to 'cleaning-service' when omitted, so existing cards need no change. */
   template?: CardTemplate
+  /**
+   * Which language the card opens in. Defaults to 'hy' — right for Armenian
+   * clients, wrong for a card whose actual audience reads Russian. A visitor's
+   * saved choice still wins on revisit.
+   */
+  defaultLocale?: Locale
   meta: CardMeta
   brand: CardBrand
   contact: CardContact

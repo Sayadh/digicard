@@ -34,6 +34,16 @@ export interface CardTheme {
   heroFrom?: string
   heroTo?: string
   /**
+   * Optional explicit light page surface (`bone`) and its slightly lighter
+   * card face (`paper`). Both are normally derived from `dark` at ~97%
+   * lightness, which lands on near-white for any dark color — fine for most
+   * brands, but it cannot produce a genuinely tinted page (cream, blush,
+   * warm sand) because the derivation also scales saturation right down.
+   * Set these when the page background itself is part of the brand.
+   */
+  bone?: string
+  paper?: string
+  /**
    * Label color for text/icons on a filled accent surface (Hero CTA, booking
    * button, active language chip). Defaults to whichever of bone/ink measures
    * higher contrast against `accent`. Set it explicitly to override that when
@@ -172,8 +182,8 @@ export function buildThemeVars(theme: CardTheme): Record<string, string> {
   const moss = step('moss')
   const stone = step('stone')
   const stoneLight = step('stoneLight')
-  const bone = atLightness(dark, boneL, 0.25)
-  const paper = atLightness(dark, paperL, 0.15)
+  const bone = theme.bone ?? atLightness(dark, boneL, 0.25)
+  const paper = theme.paper ?? atLightness(dark, paperL, 0.15)
 
   const mintLight = accent
   const mint = toRgba(accentRgb, 0.69)

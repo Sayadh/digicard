@@ -1,5 +1,7 @@
 <template>
-  <section class="relative bg-lux-black py-16 md:py-24 px-6">
+  <!-- Same as the cleaning-service gallery: no photos means no section, rather
+       than a heading floating over empty space. -->
+  <section v-if="card!.gallery.photos.length" class="relative bg-lux-black py-16 md:py-24 px-6">
     <div class="text-center mb-12 md:mb-16" v-reveal>
       <span class="text-2xs font-sans uppercase tracking-widest2 text-lux-gold block mb-3">
         {{ t.gallery.eyebrow }}
