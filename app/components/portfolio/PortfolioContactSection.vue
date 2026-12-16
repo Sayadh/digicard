@@ -1,13 +1,10 @@
 <template>
-  <section id="contact" class="relative bg-port-card py-14 md:py-20 px-6 border-y border-port-border">
-    <div class="text-center mb-10 md:mb-12" v-reveal>
-      <span class="text-2xs font-mono uppercase tracking-widest2 text-port-gold block mb-3">
-        {{ t.contact.eyebrow }}
-      </span>
-      <h2 class="font-display text-[clamp(1.75rem,2.4vw_+_1.3rem,2.5rem)] text-port-title">
-        {{ t.contact.title }}
-      </h2>
-    </div>
+  <section id="contact" class="relative bg-port-card py-20 md:py-28 px-6 border-y border-port-border grain">
+    <PortfolioSectionHeading
+      :eyebrow="t.contact.eyebrow"
+      :title="t.contact.title"
+      class="mb-12 md:mb-14"
+    />
 
     <div class="max-w-2xl mx-auto grid grid-cols-2 sm:grid-cols-3 gap-3.5 md:gap-4 mb-6">
       <div

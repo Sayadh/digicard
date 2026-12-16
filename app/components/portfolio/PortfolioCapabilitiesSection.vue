@@ -1,30 +1,35 @@
 <template>
-  <section class="relative bg-port-card py-14 md:py-20 px-6 border-y border-port-border">
-    <div class="max-w-5xl mx-auto">
-      <div class="text-center mb-8 md:mb-10" v-reveal>
-        <span class="text-2xs font-mono uppercase tracking-widest2 text-port-gold block mb-3">
-          {{ t.capabilities.eyebrow }}
-        </span>
-        <h2 class="font-display text-[clamp(1.75rem,2.2vw_+_1.3rem,2.5rem)] text-port-title">
-          {{ t.capabilities.title }}
-        </h2>
-      </div>
+  <section class="relative bg-port-card py-20 md:py-28 px-6 border-y border-port-border grain">
+    <div class="max-w-3xl mx-auto">
+      <PortfolioSectionHeading
+        :eyebrow="t.capabilities.eyebrow"
+        :title="t.capabilities.title"
+        class="mb-12 md:mb-16"
+      />
 
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
-        <div
+      <!-- A hairline-separated index rather than ten bordered tiles. Ten boxes
+           of equal weight read as a feature matrix; a ruled list reads as a
+           table of contents, which is the tone this card wants. -->
+      <ul class="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-12">
+        <li
           v-for="(item, i) in t.capabilities.items"
           :key="item"
-          v-reveal="Math.min(80 + i * 20, 320)"
-          class="group flex w-full min-h-[104px] flex-col items-center justify-center text-center gap-2.5 rounded-2xl border border-port-border bg-port-bg px-3 py-4 transition-all duration-300 hover:border-port-gold/40 hover:-translate-y-1 hover:shadow-[0_0_22px_rgba(212,175,55,0.18)]"
+          v-reveal="Math.min(80 + i * 25, 320)"
+          class="group flex items-center gap-4 py-4 border-b border-port-border/70 transition-colors duration-500 hover:border-port-gold/30"
         >
-          <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-port-gold/10 text-port-gold transition-all duration-300 group-hover:scale-110 group-hover:bg-port-gold/15">
-            <component :is="icons[i % icons.length]" class="w-5 h-5" />
+          <span class="font-mono text-2xs text-port-gold/55 tabular-nums shrink-0 transition-colors duration-500 group-hover:text-port-gold">
+            {{ String(i + 1).padStart(2, '0') }}
           </span>
-          <span class="text-[0.78rem] font-medium text-port-text leading-snug line-clamp-2 transition-colors duration-300 group-hover:text-port-title">
+          <component
+            :is="icons[i % icons.length]"
+            class="w-4 h-4 text-port-gold/70 shrink-0 transition-colors duration-500 group-hover:text-port-gold"
+            aria-hidden="true"
+          />
+          <span class="text-sm text-port-text leading-snug transition-colors duration-500 group-hover:text-port-title">
             {{ item }}
           </span>
-        </div>
-      </div>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
