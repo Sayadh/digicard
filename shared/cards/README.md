@@ -119,7 +119,7 @@
 `CardDefinition.template` որոշում է, թե component-ների որ ընտանիքն է render անում `pages/[slug].vue`-ն (այլապես default է `'cleaning-service'`)．
 
 - **`'cleaning-service'`** (default) — boarding-pass ոճով template, driven է `content`-ով (`LocaleContent`)։ Reference՝ `full-house-cleaning.ts`։
-- **`'luxury-beauty'`** — editorial, սև/ոսկեգույն template անհատ beauty-մասնագետների համար, driven է `luxuryContent`-ով (`LuxuryLocaleContent`)։ Reference՝ `hair-stylist.ts`։
+- **`'luxury-beauty'`** — editorial, սև/ոսկեգույն template անհատ beauty-մասնագետների համար, driven է `luxuryContent`-ով (`LuxuryLocaleContent`)։ **Ներկայում ոչ մի քարտ չի օգտագործում** (միակը՝ `hair-stylist`-ը, ջնջվել է), բայց component-ները մնում են՝ հաջորդ նման հաճախորդի համար։
 - **`'portfolio'`** — մուգ, ոսկեգույն-accent template անհատ մասնագետի/freelancer-ի սեփական նախագծերը ցուցադրելու համար, driven է `portfolioContent`-ով (`PortfolioLocaleContent`)։ Reference՝ `sayad-harutyunyan.ts`։ Section-ները՝ Hero → Contact → Projects (ամեն նախագիծ `id` ունի, footer-ից `#project-<id>` deep-link է անում; `href` չունեցող նախագիծը՝ օր. պատվերով աշխատանք, CTA-ն ինքնաբերաբար WhatsApp inquiry է բացում project-ի անունով) → Capabilities (10 item grid) → Why (4 card) → Final CTA → Footer։ Գույները (`port-bg`/`port-card`/`port-border`/`port-title`/`port-text`/`port-gold`/`port-gold-light`) fixed hex values են `tailwind.config.ts`-ում, ոչ թե per-card ածանցվող (այս template-ը personal-brand է, ոչ multi-client palette)։
 
 ## Reference օրինակ

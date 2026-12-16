@@ -1,6 +1,5 @@
 import type { CardDefinition } from './types'
 import { fullHouseCleaningCard } from './full-house-cleaning'
-import { hairStylistCard } from './hair-stylist'
 import { sayadHarutyunyanCard } from './sayad-harutyunyan'
 import { bladeBarbershopCard } from './blade-barbershop'
 import { juarCard } from './juar'
@@ -16,7 +15,6 @@ import { gurgenHarutyunyanCard } from './gurgen-harutyunyan'
  */
 export const cards: Record<string, CardDefinition> = {
   [fullHouseCleaningCard.slug]: fullHouseCleaningCard,
-  [hairStylistCard.slug]: hairStylistCard,
   [sayadHarutyunyanCard.slug]: sayadHarutyunyanCard,
   [bladeBarbershopCard.slug]: bladeBarbershopCard,
   [juarCard.slug]: juarCard,
