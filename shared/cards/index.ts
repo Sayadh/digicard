@@ -4,6 +4,7 @@ import { hairStylistCard } from './hair-stylist'
 import { sayadHarutyunyanCard } from './sayad-harutyunyan'
 import { bladeBarbershopCard } from './blade-barbershop'
 import { juarCard } from './juar'
+import { gurgenHarutyunyanCard } from './gurgen-harutyunyan'
 
 /**
  * The card registry. To onboard a new client:
@@ -18,7 +19,8 @@ export const cards: Record<string, CardDefinition> = {
   [hairStylistCard.slug]: hairStylistCard,
   [sayadHarutyunyanCard.slug]: sayadHarutyunyanCard,
   [bladeBarbershopCard.slug]: bladeBarbershopCard,
-  [juarCard.slug]: juarCard
+  [juarCard.slug]: juarCard,
+  [gurgenHarutyunyanCard.slug]: gurgenHarutyunyanCard
 }
 
 export function getCard(slug: string): CardDefinition | undefined {

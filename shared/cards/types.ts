@@ -279,7 +279,62 @@ export interface CardContact {
  * Adding another template later means: add the value here, add its section
  * components, add one branch in pages/[slug].vue — existing templates untouched.
  */
-export type CardTemplate = 'cleaning-service' | 'luxury-beauty' | 'portfolio'
+export type CardTemplate = 'cleaning-service' | 'luxury-beauty' | 'portfolio' | 'packaging'
+
+/** One size row in a packaging price table: the size, then one price per volume tier. */
+export interface PackagingPriceRow {
+  size: string
+  /** Same length and order as PackagingTier.columns minus the leading size column. */
+  prices: string[]
+}
+
+export interface PackagingPriceTable {
+  title: string
+  rows: PackagingPriceRow[]
+}
+
+export interface PackagingTier {
+  title: string
+  /** Short qualifier under the title, e.g. certification or paper notes. */
+  note: string
+  /** Header cells, starting with the size column: ['Չափս (սմ)', '5,000+ հ.', ...]. */
+  columns: string[]
+  /** Usually two: with printing and without. */
+  tables: PackagingPriceTable[]
+}
+
+/**
+ * Single-language content — this template is for a card the client wants in
+ * one language only, so there is deliberately no Record<Locale> wrapper and
+ * no language switcher. Adding translations later means wrapping this type,
+ * not reshaping it.
+ */
+export interface PackagingContent {
+  hero: {
+    headlineLine1: string
+    headlineLine2: string
+    /** Short selling points shown as a separated row under the headline. */
+    tags: string[]
+    cta: string
+  }
+  partner: {
+    title: string
+    intro: string
+    bullets: string[]
+  }
+  pricing: {
+    tiers: PackagingTier[]
+    notes: string[]
+  }
+  contact: {
+    callLabel: string
+    whatsapp: string
+    telegram: string
+    viber: string
+    /** Closing line, e.g. how orders are accepted. */
+    orderNote: string
+  }
+}
 
 export interface LuxuryServiceItem {
   title: string
@@ -443,6 +498,14 @@ export interface CardDefinition {
    * saved choice still wins on revisit.
    */
   defaultLocale?: Locale
+  /**
+   * Take this card's page offline by sending visitors somewhere else, while
+   * keeping all of its content and assets in the repo. Deliberately a 302
+   * (temporary): a 301 would be cached by browsers indefinitely, so bringing
+   * the card back later would still land returning visitors on the redirect.
+   * Delete this one line to publish the card again.
+   */
+  redirectTo?: string
   meta: CardMeta
   brand: CardBrand
   contact: CardContact
@@ -469,4 +532,6 @@ export interface CardDefinition {
   luxuryContent?: Record<Locale, LuxuryLocaleContent>
   /** Required for template 'portfolio'. */
   portfolioContent?: Record<Locale, PortfolioLocaleContent>
+  /** Required for template 'packaging'. Single-language by design — see PackagingContent. */
+  packagingContent?: PackagingContent
 }

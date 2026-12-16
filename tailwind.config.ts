@@ -93,7 +93,28 @@ export default <Partial<Config>>{
         'port-title': '#FFFFFF',
         'port-text': '#A1A1AA',
         'port-gold': '#D4AF37',
-        'port-gold-light': '#E3C567'
+        'port-gold-light': '#E3C567',
+        // Darker end of the gold, so gilded text can be a gradient with real
+        // depth rather than one flat yellow.
+        'port-gold-deep': '#9C7C28',
+        // Gold hairline for classical rules and card edges — far softer than
+        // port-border, which is a neutral grey and reads as UI chrome.
+        'port-hairline': 'rgba(212, 175, 55, 0.16)',
+
+        // --- Packaging template (e.g. Ecopack) — black/gold print-flyer look
+        // with an eco green. Sampled straight off the client's own printed
+        // flyer so the card reads as the same piece of design, not a
+        // reinterpretation of it. Fixed, like the other per-brand palettes. ---
+        'eco-black': '#0E0E10',
+        'eco-panel': '#17181B',
+        'eco-panel-soft': '#1E1F23',
+        'eco-line': '#3A3222',
+        'eco-gold': '#D3AF68',
+        'eco-gold-light': '#EBD899',
+        'eco-gold-dim': '#9A814C',
+        'eco-green': '#4E8A35',
+        'eco-cream': '#EFE9DC',
+        'eco-muted': '#A49C8C'
       },
       fontFamily: {
         // Armenian fallbacks matter here: Fraunces/Cormorant/Inter/IBM Plex Mono have no
