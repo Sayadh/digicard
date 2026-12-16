@@ -22,6 +22,13 @@
     <PortfolioFooterSection />
   </div>
 
+  <div v-else-if="card!.template === 'packaging'" class="min-h-screen bg-eco-black font-sans text-eco-cream selection:bg-eco-gold/30 selection:text-eco-black">
+    <PackagingHeroSection />
+    <PackagingPartnerSection />
+    <PackagingPricingSection />
+    <PackagingContactSection />
+  </div>
+
   <div v-else class="min-h-screen bg-bone font-sans text-ink selection:bg-mint-light selection:text-ink" :style="themeVars">
     <div class="w-full max-w-[65rem] mx-auto bg-bone min-h-screen relative shadow-lift-lg border-x border-hairline">
       <HeroSection />
@@ -55,6 +62,13 @@ const card = getCard(slug!)
 
 if (!card) {
   throw createError({ statusCode: 404, statusMessage: 'Card not found', fatal: true })
+}
+
+// A card can be taken offline without deleting it (CardDefinition.redirectTo).
+// Checked before setCurrentCard so none of the section components ever mount
+// for a card that isn't meant to be visible.
+if (card.redirectTo) {
+  await navigateTo(card.redirectTo, { redirectCode: 302 })
 }
 
 setCurrentCard(card)

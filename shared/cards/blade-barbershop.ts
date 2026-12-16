@@ -3,6 +3,9 @@ import type { CardDefinition } from './types'
 export const bladeBarbershopCard: CardDefinition = {
   slug: 'blade-barbershop',
   template: 'cleaning-service',
+  // Page is parked for now — everything below (content, prices, logo, colours)
+  // stays intact; delete this one line to put the card back online.
+  redirectTo: '/sayad-harutyunyan',
 
   meta: {
     title: 'Blade Barbershop — Թվային քարտ',
