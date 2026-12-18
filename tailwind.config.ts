@@ -113,8 +113,11 @@ export default <Partial<Config>>{
         'eco-gold-light': '#EBD899',
         'eco-gold-dim': '#9A814C',
         'eco-green': '#4E8A35',
-        'eco-cream': '#EFE9DC',
-        'eco-muted': '#A49C8C'
+        // Body text is a champagne gold rather than off-white, so every line
+        // on the card sits in the logo's palette. Still ~13:1 on eco-black,
+        // which a fully saturated gold would not be.
+        'eco-cream': '#EEDCAE',
+        'eco-muted': '#B6A478'
       },
       fontFamily: {
         // Armenian fallbacks matter here: Fraunces/Cormorant/Inter/IBM Plex Mono have no

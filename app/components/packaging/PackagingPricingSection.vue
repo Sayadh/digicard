@@ -7,10 +7,14 @@
         class="rounded-2xl border border-eco-line bg-eco-panel px-4 py-5 md:px-7 md:py-7"
         v-reveal="Math.min(60 + ti * 60, 180)"
       >
-        <h2 class="text-center font-display font-semibold uppercase tracking-wide text-[clamp(0.95rem,2.4vw_+_0.55rem,1.3rem)] bg-gradient-to-b from-eco-gold-light to-eco-gold-dim bg-clip-text text-transparent">
-          {{ tier.title }}
+        <!-- Kept to a single line: these titles read as one phrase, and the
+             break landed mid-parenthesis. The size is tied to the viewport so
+             the longest title still fits a 360px screen. -->
+        <h2 class="text-center font-display font-semibold uppercase tracking-tight overflow-hidden text-[clamp(0.72rem,3.2vw,1.3rem)] bg-gradient-to-b from-eco-gold-light to-eco-gold-dim bg-clip-text text-transparent">
+          <span class="block whitespace-nowrap">{{ tier.title }}</span>
+          <span v-if="tier.titleLine2" class="block whitespace-nowrap">{{ tier.titleLine2 }}</span>
         </h2>
-        <p class="mt-1.5 text-center text-2xs md:text-xs text-eco-cream/75">
+        <p v-if="tier.note" class="mt-1.5 text-center text-2xs md:text-xs text-eco-cream/75">
           {{ tier.note }}
         </p>
 
@@ -25,7 +29,7 @@
 
             <div class="overflow-hidden rounded-lg border border-eco-line">
               <table class="w-full border-collapse text-center">
-                <caption class="sr-only">{{ tier.title }} — {{ table.title }}</caption>
+                <caption class="sr-only">{{ tier.title }} {{ tier.titleLine2 }} — {{ table.title }}</caption>
                 <thead>
                   <tr class="bg-gradient-to-b from-eco-gold-light to-eco-gold-dim">
                     <th

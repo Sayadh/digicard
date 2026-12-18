@@ -37,12 +37,12 @@ export const gurgenHarutyunyanCard: CardDefinition = {
   contact: {
     phoneIntl: '+37493999913',
     phoneDisplay: '093 99 99 13',
-    email: 'ecopackam@gmail.com',
+    email: 'info@ecopackgroup.am',
     whatsapp: true,
     telegramUrl: 'https://t.me/+37493999913',
     viberUrl: 'viber://chat?number=+37493999913',
     instagramUrl: 'https://www.instagram.com/ecopackarmenia',
-    address: 'Երևան 124'
+    address: 'Երևան, Էջմիածնի մայրուղի, գ. Մուսալեռ'
   },
 
   gallery: {
@@ -54,30 +54,53 @@ export const gurgenHarutyunyanCard: CardDefinition = {
   // template carries no locale map and renders no language switcher.
   packagingContent: {
     hero: {
-      headlineLine1: 'Կրաֆտ թղթե տոպրակներ',
-      headlineLine2: 'անմիջապես արտադրողից',
-      tags: ['Որակյալ արտադրություն', 'Անհատական տպագրություն', 'Մեծածախ գներ'],
+      headlineLine1: 'Կրաֆտ թղթե',
+      headlineLine2: 'տոպրակներ',
+      subline: 'Ուղիղ մատակարարում անմիջապես արտադրողից',
       cta: 'Զանգահարել'
+    },
+
+    // These are the partner panel's list items: the separate icon strip above
+    // it repeated three of them, so the two were merged into one block and the
+    // longer wording kept as each item's detail clause.
+    features: [
+      { icon: 'leaf', label: 'GNS-100 (խտություն 100գ/մ²)' },
+      {
+        icon: 'shield',
+        label: 'Առաջնային հումք՝ սննդի անվտանգության սերտիֆիկատով',
+        detail: 'լիովին անվնաս'
+      },
+      {
+        icon: 'gift',
+        label: 'Անվճար նմուշներ',
+        detail: 'որակին տեղում ծանոթանալու համար'
+      },
+      {
+        icon: 'printer',
+        label: 'Անհատական տպագրություն՝ սկսած 5,000-ից',
+        detail: 'Ձեր լոգոյով և դիզայնով'
+      },
+      { icon: 'recycle', label: 'Վերամշակված հումք՝ ավելի մատչելի' }
+    ],
+
+    banner: {
+      line1: 'Որակյալ արտադրանք՝',
+      line2: 'մրցունակ գներով'
     },
 
     partner: {
       title: 'Հարգելի՛ գործընկեր',
-      intro: 'Ecopack ընկերությունն առաջարկում է փոխշահավետ համագործակցություն մեծածախ մատակարարման ծավալներով։',
-      bullets: [
-        '100% Առաջնային թուղթ — Ունի սննդային անվտանգության սերտիֆիկատ, լիովին անվնաս',
-        'Անվճար նմուշների տրամադրում — որակին տեղում ծանոթանալու համար',
-        'Բրենդավորում Ձեր լոգոյով և դիզայնով — սկսած 5,000 հատից'
-      ]
+      intro: 'Ecopack ընկերությունն առաջարկում է փոխշահավետ համագործակցություն մեծածախ մատակարարման ծավալներով։'
     },
 
     pricing: {
       tiers: [
         {
-          title: 'Առաջին կարգի թուղթ (չվերամշակված) — 100 գ',
+          title: 'Առաջին կարգի թուղթ — 100 գ/մ²',
           note: '+ Ունի սննդային անվտանգության սերտիֆիկատ • 100% Էկոլոգիապես մաքուր և անվնաս',
           columns: COLUMNS,
           tables: [
-            table('Տպագրությամբ (Լոգոտով)', [
+            table('Տպագրությամբ (Լոգոյով)', [
               ['85 դր.', '80 դր.', '75 դր.'],
               ['75 դր.', '70 դր.', '65 դր.'],
               ['65 դր.', '60 դր.', '55 դր.'],
@@ -92,11 +115,11 @@ export const gurgenHarutyunyanCard: CardDefinition = {
           ]
         },
         {
-          title: 'Երկրորդ կարգի թուղթ (վերամշակված) — 100 գ',
-          note: '+ 5 դրամով ավելի էժան • Էկո-վերամշակված թուղթ',
+          title: 'Երկրորդ կարգի թուղթ — 100 գ/մ²',
+          titleLine2: '(վերամշակված հումք)',
           columns: COLUMNS,
           tables: [
-            table('Տպագրությամբ (Լոգոտով)', [
+            table('Տպագրությամբ (Լոգոյով)', [
               ['80 դր.', '75 դր.', '70 դր.'],
               ['70 դր.', '65 դր.', '60 դր.'],
               ['60 դր.', '55 դր.', '50 դր.'],
@@ -112,7 +135,7 @@ export const gurgenHarutyunyanCard: CardDefinition = {
         }
       ],
       notes: [
-        '15,000+ հատ պատվերին՝ -5 դրամ/հատ • 50,000+ հատին՝ -10 դրամ/հատ',
+        '15,000+ հատ պատվերին՝ -5 դրամ/հատ • 50,000+ հատ պատվերին՝ -10 դրամ/հատ',
         'Նշվածները ստանդարտ չափսերն են, անհատական չափսեր՝ մինչև 42 սմ բարձրություն, 31 սմ լայնություն, 15 սմ բացվածք',
         'Մանրածախ պատվերներ (մինչև 5,000 հատ)՝ առանց լոգոյի, պայմանագրային առանձին գնով',
         'Տրամադրում ենք նմուշներ՝ որակին տեղում ծանոթանալու համար'

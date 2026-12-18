@@ -7,22 +7,25 @@
     <div class="relative z-10 max-w-[clamp(20rem,92vw,46rem)] mx-auto text-center">
       <a
         :href="telHref"
-        class="inline-flex items-center justify-center gap-3 w-full max-w-md py-4 px-7 rounded-full bg-gradient-to-b from-eco-gold-light to-eco-gold-dim text-eco-black font-bold text-[clamp(0.95rem,2.4vw_+_0.5rem,1.15rem)] shadow-[0_12px_34px_-10px_rgba(211,175,104,0.55)] hover:brightness-105 hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98] active:translate-y-0"
+        class="inline-flex items-center justify-center gap-3 w-full max-w-md py-4 px-7 rounded-full bg-gradient-to-b from-eco-gold-light to-eco-gold-dim text-eco-black font-semibold tracking-wide whitespace-nowrap text-[clamp(1rem,2.6vw_+_0.5rem,1.2rem)] shadow-[0_12px_34px_-10px_rgba(211,175,104,0.55)] hover:brightness-105 hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.98] active:translate-y-0"
+        :aria-label="`${t.contact.callLabel} — ${card!.contact.phoneDisplay}`"
         v-reveal
       >
-        <PhoneIcon class="w-4 h-4 shrink-0" />
-        {{ t.contact.callLabel }} — {{ card!.contact.phoneDisplay }}
+        <PhoneIcon class="w-[1.05em] h-[1.05em] shrink-0" :stroke-width="1.75" />
+        {{ card!.contact.phoneDisplay }}
       </a>
 
       <!-- Messaging apps, matching the flyer's three outlined chips -->
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5" v-reveal="80">
+      <!-- One row at every width: three equal columns rather than a wrap, so
+           Viber never drops onto a line of its own. -->
+      <div class="mt-5 grid grid-cols-3 gap-2 sm:gap-2.5" v-reveal="80">
         <a
           v-for="channel in channels"
           :key="channel.label"
           :href="channel.href"
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center gap-2 rounded-xl border border-eco-line bg-eco-panel px-4 py-2.5 text-sm text-eco-cream hover:border-eco-gold/60 hover:text-eco-gold-light transition-all duration-300 active:scale-[0.97]"
+          class="flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl border border-eco-line bg-eco-panel px-2 py-2.5 text-[0.78rem] sm:text-sm text-eco-cream hover:border-eco-gold/60 hover:text-eco-gold-light transition-all duration-300 active:scale-[0.97]"
         >
           <component :is="channel.icon" class="w-4 h-4 text-eco-gold shrink-0" />
           {{ channel.label }}

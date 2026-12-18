@@ -24,6 +24,7 @@
 
   <div v-else-if="card!.template === 'packaging'" class="min-h-screen bg-eco-black font-sans text-eco-cream selection:bg-eco-gold/30 selection:text-eco-black">
     <PackagingHeroSection />
+    <PackagingFeaturesSection />
     <PackagingPartnerSection />
     <PackagingPricingSection />
     <PackagingContactSection />

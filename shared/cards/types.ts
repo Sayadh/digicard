@@ -295,8 +295,11 @@ export interface PackagingPriceTable {
 
 export interface PackagingTier {
   title: string
-  /** Short qualifier under the title, e.g. certification or paper notes. */
-  note: string
+  /** Second line of the title, e.g. the raw-material qualifier in brackets.
+   *  Kept apart so the title itself stays on one line at any width. */
+  titleLine2?: string
+  /** Optional short qualifier under the title, e.g. certification notes. */
+  note?: string
   /** Header cells, starting with the size column: ['Չափս (սմ)', '5,000+ հ.', ...]. */
   columns: string[]
   /** Usually two: with printing and without. */
@@ -309,18 +312,37 @@ export interface PackagingTier {
  * no language switcher. Adding translations later means wrapping this type,
  * not reshaping it.
  */
+/** Icon keys the packaging feature strip can use, mapped to components in the
+ *  section itself — content data stays free of component references. */
+export type PackagingFeatureIcon = 'leaf' | 'shield' | 'gift' | 'printer' | 'recycle'
+
+export interface PackagingFeature {
+  icon: PackagingFeatureIcon
+  label: string
+  /** Optional second clause, shown after an em dash on the same line. */
+  detail?: string
+}
+
 export interface PackagingContent {
   hero: {
     headlineLine1: string
     headlineLine2: string
-    /** Short selling points shown as a separated row under the headline. */
-    tags: string[]
+    /** Supporting line under the headline rule. */
+    subline: string
     cta: string
+  }
+  /** Headline selling points. Rendered as the partner panel's own list — the
+   *  separate icon strip was folded into that block so the card carries the
+   *  information once. */
+  features: PackagingFeature[]
+  /** Production banner: two lines of gold type beside a photo of the plant. */
+  banner: {
+    line1: string
+    line2: string
   }
   partner: {
     title: string
     intro: string
-    bullets: string[]
   }
   pricing: {
     tiers: PackagingTier[]
