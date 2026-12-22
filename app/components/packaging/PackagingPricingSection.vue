@@ -1,5 +1,5 @@
 <template>
-  <section class="relative bg-eco-black px-5 pb-8">
+  <section v-if="SHOW_PRICING" class="relative bg-eco-black px-5 pb-8">
     <div class="max-w-[clamp(20rem,92vw,46rem)] mx-auto flex flex-col gap-5">
       <div
         v-for="(tier, ti) in t.pricing.tiers"
@@ -88,5 +88,13 @@
 </template>
 
 <script setup lang="ts">
+/**
+ * Temporarily hidden at the client's request: the price tables and the
+ * conditions list are off the page until the new prices are confirmed.
+ * Flip this to `true` to bring all three blocks back — nothing else was
+ * removed, and the price data still lives in the card definition.
+ */
+const SHOW_PRICING = false
+
 const { t } = usePackagingContent()
 </script>
