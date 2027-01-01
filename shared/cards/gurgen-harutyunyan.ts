@@ -1,11 +1,23 @@
 import type { CardDefinition } from './types'
 
 /** Volume tiers are the same across both paper grades — declared once. */
-const COLUMNS = ['Չափս (սմ)', '5,000+ հ.', '15,000+ հ.', '50,000+ հ.']
-const SIZES = ['42 × 31 × 12', '35 × 26 × 12', '28 × 22 × 10', '20 × 15 × 8']
+const COLUMNS = ['Չափս (սմ)', '5,000+ հ.', '10,000+ հ.']
+const SIZES = [
+  '42 × 31 × 12',
+  '36 × 32 × 15',
+  '35 × 26 × 12',
+  '31 × 29 × 14',
+  '28 × 26 × 11',
+  '28 × 22 × 10',
+  '20 × 15 × 8'
+]
 
-/** Builds a price table from the four standard sizes, top to bottom. */
-function table(title: string, prices: [string, string, string][]) {
+/** One price covers a one-colour logo or no logo at all, so each grade now
+ *  has a single table rather than a printed / unprinted pair. */
+const TABLE_TITLE = 'Մեկ գույնի լոգոյով կամ առանց լոգոյի'
+
+/** Builds a price table from the seven standard sizes, top to bottom. */
+function table(title: string, prices: [string, string][]) {
   return {
     title,
     rows: SIZES.map((size, i) => ({ size, prices: prices[i]! }))
@@ -100,42 +112,41 @@ export const gurgenHarutyunyanCard: CardDefinition = {
           note: '+ Ունի սննդային անվտանգության սերտիֆիկատ • 100% Էկոլոգիապես մաքուր և անվնաս',
           columns: COLUMNS,
           tables: [
-            table('Տպագրությամբ (Լոգոյով)', [
-              ['85 դր.', '80 դր.', '75 դր.'],
-              ['75 դր.', '70 դր.', '65 դր.'],
-              ['65 դր.', '60 դր.', '55 դր.'],
-              ['55 դր.', '50 դր.', '45 դր.']
-            ]),
-            table('Առանց տպագրության', [
-              ['70 դր.', '65 դր.', '60 դր.'],
-              ['60 դր.', '55 դր.', '50 դր.'],
-              ['50 դր.', '45 դր.', '40 դր.'],
-              ['40 դր.', '35 դր.', '30 դր.']
+            table(TABLE_TITLE, [
+              ['75 դր.', '70 դր.'],
+              ['70 դր.', '65 դր.'],
+              ['62 դր.', '57 դր.'],
+              ['54 դր.', '49 դր.'],
+              ['49 դր.', '44 դր.'],
+              ['45 դր.', '40 դր.'],
+              ['39 դր.', '34 դր.']
             ])
-          ]
+          ],
+          footnote: 'Մեկ գույն տպագրությամբ (լոգոյով) կամ առանց տպագրության'
         },
         {
           title: 'Երկրորդ կարգի թուղթ — 100 գ/մ²',
           titleLine2: '(վերամշակված հումք)',
+          // Temporarily off the page at the client's request; flip to false
+          // (or drop the line) to show it again.
+          hidden: true,
           columns: COLUMNS,
           tables: [
-            table('Տպագրությամբ (Լոգոյով)', [
-              ['80 դր.', '75 դր.', '70 դր.'],
-              ['70 դր.', '65 դր.', '60 դր.'],
-              ['60 դր.', '55 դր.', '50 դր.'],
-              ['50 դր.', '45 դր.', '40 դր.']
-            ]),
-            table('Առանց տպագրության', [
-              ['65 դր.', '60 դր.', '55 դր.'],
-              ['55 դր.', '50 դր.', '45 դր.'],
-              ['45 դր.', '40 դր.', '35 դր.'],
-              ['35 դր.', '30 դր.', '25 դր.']
+            // Five drams under the first grade at every size, the same spread
+            // the two grades carried before.
+            table(TABLE_TITLE, [
+              ['70 դր.', '65 դր.'],
+              ['65 դր.', '60 դր.'],
+              ['57 դր.', '52 դր.'],
+              ['49 դր.', '44 դր.'],
+              ['44 դր.', '39 դր.'],
+              ['40 դր.', '35 դր.'],
+              ['34 դր.', '29 դր.']
             ])
           ]
         }
       ],
       notes: [
-        '15,000+ հատ պատվերին՝ -5 դրամ/հատ • 50,000+ հատ պատվերին՝ -10 դրամ/հատ',
         'Նշվածները ստանդարտ չափսերն են, անհատական չափսեր՝ մինչև 42 սմ բարձրություն, 31 սմ լայնություն, 15 սմ բացվածք',
         'Մանրածախ պատվերներ (մինչև 5,000 հատ)՝ առանց լոգոյի, պայմանագրային առանձին գնով',
         'Տրամադրում ենք նմուշներ՝ որակին տեղում ծանոթանալու համար'

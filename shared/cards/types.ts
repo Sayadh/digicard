@@ -300,6 +300,10 @@ export interface PackagingTier {
   titleLine2?: string
   /** Optional short qualifier under the title, e.g. certification notes. */
   note?: string
+  /** Optional line under the tables, e.g. what the price covers. */
+  footnote?: string
+  /** Temporarily keeps a tier off the page without deleting its prices. */
+  hidden?: boolean
   /** Header cells, starting with the size column: ['Չափս (սմ)', '5,000+ հ.', ...]. */
   columns: string[]
   /** Usually two: with printing and without. */

@@ -2,7 +2,7 @@
   <section v-if="SHOW_PRICING" class="relative bg-eco-black px-5 pb-8">
     <div class="max-w-[clamp(20rem,92vw,46rem)] mx-auto flex flex-col gap-5">
       <div
-        v-for="(tier, ti) in t.pricing.tiers"
+        v-for="(tier, ti) in visibleTiers"
         :key="tier.title"
         class="rounded-2xl border border-eco-line bg-eco-panel px-4 py-5 md:px-7 md:py-7"
         v-reveal="Math.min(60 + ti * 60, 180)"
@@ -21,7 +21,10 @@
         <!-- Two tables: with printing / without. Side by side once there's
              room, stacked on a phone — the flyer's two-up layout would make
              eight columns of prices unreadable at 360px. -->
-        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div
+          class="mt-5 grid grid-cols-1 gap-5"
+          :class="tier.tables.length > 1 ? 'md:grid-cols-2' : 'max-w-xl mx-auto'"
+        >
           <div v-for="table in tier.tables" :key="table.title">
             <h3 class="text-center font-display text-[0.95rem] md:text-base text-eco-gold mb-2.5">
               {{ table.title }}
@@ -67,6 +70,10 @@
             </div>
           </div>
         </div>
+
+        <p v-if="tier.footnote" class="mt-4 text-center text-2xs md:text-xs text-eco-cream/70">
+          {{ tier.footnote }}
+        </p>
       </div>
 
       <!-- Conditions / fine print -->
@@ -88,13 +95,19 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+
 /**
  * Temporarily hidden at the client's request: the price tables and the
  * conditions list are off the page until the new prices are confirmed.
  * Flip this to `true` to bring all three blocks back — nothing else was
  * removed, and the price data still lives in the card definition.
  */
-const SHOW_PRICING = false
+const SHOW_PRICING = true
 
 const { t } = usePackagingContent()
+
+/** Tiers marked `hidden` are parked, not deleted — their prices stay in the
+ *  card definition so bringing one back is a one-line change. */
+const visibleTiers = computed(() => t.value.pricing.tiers.filter((tier) => !tier.hidden))
 </script>
